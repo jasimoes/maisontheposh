@@ -1,4 +1,4 @@
-<!-- MTP BUILD 2026-11-28bp dupe-unhide -->
+<!-- MTP BUILD 2026-12-01br pin-post -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -655,7 +655,28 @@ body.creator .tl-add-row{display:flex;}
 /* Drops the summary so its first line sits with the first line of the title
    rather than with the date above it */
 @media(min-width:901px){.jc-r{padding-top:26px;}}
+/* 68 posts at full width was 47,000 pixels of scrolling. The newest keeps the
+   full plate; everything behind it reads in two columns, 12 at a time. */
+.journal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 34px;margin-top:44px;}
+.journal-grid .journal-card{padding:0 0 28px;}
+.journal-grid .journal-img{aspect-ratio:3/2;max-height:none;margin-bottom:20px;}
+.journal-grid .journal-body{grid-template-columns:1fr;column-gap:0;row-gap:0;padding:0 26px;}
+.journal-grid .jc-r{padding-top:14px;}
+.journal-grid .journal-title{font-size:21px;line-height:1.3;}
+.journal-grid .journal-date{margin-bottom:9px;}
+.journal-grid .journal-excerpt{font-size:13px;line-height:1.7;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.jc-more-row{display:flex;justify-content:center;margin-top:50px;}
+.jc-more{background:none;border:1px solid var(--border);cursor:pointer;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:15px 34px;display:inline-flex;align-items:center;gap:11px;transition:background .15s;}
+.jc-more:hover{background:var(--white);}
+.jc-more-n{color:var(--soft);font-variant-numeric:lining-nums tabular-nums;}
+.jc-pin{margin-top:16px;display:inline-block;background:none;border:1px solid var(--border);cursor:pointer;font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:8px 15px;transition:all .15s;}
+.jc-pin:hover{color:var(--ink);border-color:var(--ink);}
+.jc-pin.on{color:var(--ink);border-color:var(--ink);background:var(--white);}
 @media(max-width:900px){
+  .journal-grid{grid-template-columns:1fr;gap:24px;margin-top:24px;}
+  .journal-grid .journal-title{font-size:22px;}
+  .journal-grid .journal-body{padding:0 24px;}
+  .jc-more-row{margin-top:34px;}
   .journal-body{grid-template-columns:1fr;column-gap:0;row-gap:14px;padding:0 24px;}
   .journal-title{font-size:26px;}
   .journal-img{aspect-ratio:16/8;margin-bottom:22px;}
@@ -5821,25 +5842,94 @@ function _setCachedPosts(posts){
   try{localStorage.setItem(JOURNAL_CACHE_KEY,JSON.stringify({posts,ts:Date.now()}));}catch{}
 }
 
+// The newest post keeps the full plate. The rest read in two columns, and
+// only 12 arrive at a time, because the whole archive at full width was 50
+// screens of scrolling before a reader reached anything from last month.
+const JC_PAGE=12;
+let _jcFull=[], _jcAll=[], _jcShown=0;
+function _journalCardEl(p){
+  const title=(p.title||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const link='https://maisontheposh.substack.com/p/'+p.slug;
+  const img=p.cover_image||'';
+  const excerpt=(p.subtitle||'').slice(0,240);
+  const date=p.post_date?new Date(p.post_date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
+  const el=document.createElement('article');
+  el.className='journal-card';
+  el.addEventListener('click',()=>window.open(link,'_blank'));
+  if(img){const d=document.createElement('div');d.className='journal-img';const i=new Image();i.src=img;i.alt='';i.loading='lazy';i.onerror=()=>d.style.display='none';d.appendChild(i);el.appendChild(d);}
+  const body=document.createElement('div');body.className='journal-body';
+  body.innerHTML='<div class="jc-l"><p class="journal-date">'+date+'</p><h2 class="journal-title">'+title+'</h2></div>'
+    +'<div class="jc-r">'+(excerpt?'<p class="journal-excerpt">'+excerpt+(excerpt.length>=240?'…':'')+'</p>':'')
+    +'<a class="journal-read" href="'+link+'" target="_blank" rel="noopener">Read on Substack →</a></div>';
+  body.querySelector('.journal-read').addEventListener('click',e=>e.stopPropagation());
+  // Only she sees this. One post is pinned at a time, and pinning a second
+  // one releases the first.
+  if(isCreator){
+    const pin=document.createElement('button');
+    pin.type='button';
+    pin.className='jc-pin'+(p.featured?' on':'');
+    pin.textContent=p.featured?'Pinned to top':'Pin to top';
+    pin.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();jcPin(p);});
+    body.querySelector('.jc-r').appendChild(pin);
+  }
+  el.appendChild(body);
+  return el;
+}
+async function jcPin(p){
+  if(!p||!p.id){toast('That post has no id yet. Refresh and try again');return;}
+  const makePinned=!p.featured;
+  try{
+    // Clear whatever was pinned, then pin this one, so there is only ever one
+    await sbFetch('posts?source=eq.substack&featured=is.true',{
+      method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({featured:false})});
+    if(makePinned){
+      await sbFetch('posts?id=eq.'+encodeURIComponent(p.id),{
+        method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({featured:true})});
+    }
+    _jcFull.forEach(x=>{x.featured=makePinned&&x.id===p.id;});
+    _setCachedPosts(_jcFull);
+    _jcPaint();
+    window.scrollTo({top:0,behavior:'smooth'});
+    toast(makePinned?'Pinned to the top of Posts':'Unpinned. The newest post is back on top');
+  }catch(e){
+    console.error('jcPin failed:',e);
+    toast('\u26a0 Could not change that. Check your connection');
+  }
+}
+function _jcAddPage(){
+  const grid=document.getElementById('journal-grid');
+  if(!grid)return;
+  const upto=Math.min(_jcAll.length,_jcShown+JC_PAGE);
+  for(let i=_jcShown;i<upto;i++)grid.appendChild(_journalCardEl(_jcAll[i]));
+  _jcShown=upto;
+  const row=document.getElementById('jc-more-row');
+  if(!row)return;
+  const left=_jcAll.length-_jcShown;
+  row.innerHTML=left>0
+    ? '<button type="button" class="jc-more" onclick="_jcAddPage()">Show more posts<span class="jc-more-n">'+left+' more</span></button>'
+    : '';
+}
 function _renderJournalCards(posts,wrap){
-  posts.forEach(p=>{
-    const title=(p.title||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    const link='https://maisontheposh.substack.com/p/'+p.slug;
-    const img=p.cover_image||'';
-    const excerpt=(p.subtitle||'').slice(0,240);
-    const date=p.post_date?new Date(p.post_date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
-    const el=document.createElement('article');
-    el.className='journal-card';
-    el.addEventListener('click',()=>window.open(link,'_blank'));
-    if(img){const d=document.createElement('div');d.className='journal-img';const i=new Image();i.src=img;i.alt='';i.loading='lazy';i.onerror=()=>d.style.display='none';d.appendChild(i);el.appendChild(d);}
-    const body=document.createElement('div');body.className='journal-body';
-    body.innerHTML='<div class="jc-l"><p class="journal-date">'+date+'</p><h2 class="journal-title">'+title+'</h2></div>'
-      +'<div class="jc-r">'+(excerpt?'<p class="journal-excerpt">'+excerpt+(excerpt.length>=240?'…':'')+'</p>':'')
-      +'<a class="journal-read" href="'+link+'" target="_blank" rel="noopener">Read on Substack →</a></div>';
-    body.querySelector('.journal-read').addEventListener('click',e=>e.stopPropagation());
-    el.appendChild(body);
-    wrap.appendChild(el);
-  });
+  _jcFull=(posts||[]).slice();
+  _jcPaint(wrap);
+}
+function _jcPaint(wrap){
+  wrap=wrap||document.querySelector('.journal-feed');
+  if(!wrap)return;
+  const all=_jcFull.slice();
+  wrap.innerHTML='';
+  if(!all.length)return;
+  // A pinned post holds the top until she unpins it. Otherwise the newest does.
+  const hi=all.findIndex(x=>x.featured);
+  const hero=hi>-1?all.splice(hi,1)[0]:all.shift();
+  _jcAll=all;
+  _jcShown=0;
+  wrap.appendChild(_journalCardEl(hero));
+  const grid=document.createElement('div');grid.className='journal-grid';grid.id='journal-grid';
+  wrap.appendChild(grid);
+  const row=document.createElement('div');row.className='jc-more-row';row.id='jc-more-row';
+  wrap.appendChild(row);
+  _jcAddPage();
 }
 
 function _buildJournalShell(feed){
@@ -5860,7 +5950,8 @@ async function _fetchAllSubstackPosts(){
         slug:p.slug,
         subtitle:p.excerpt||p.subtitle||'',
         cover_image:p.image||'',
-        post_date:p.published_at
+        post_date:p.published_at,
+        featured:!!p.featured
       }));
     }
     // Diagnostic: sync reported OK but nothing matched the source filter.
@@ -5900,7 +5991,7 @@ async function renderJournal(){
     // Refresh from Supabase in background
     sbFetch('posts?select=*&source=eq.substack&order=published_at.desc').then(fresh=>{
       if(Array.isArray(fresh)&&fresh.length&&activeT1==='journal'){
-        const mapped=fresh.map(p=>({title:p.title,slug:p.slug,subtitle:p.excerpt||p.subtitle||'',cover_image:p.image||'',post_date:p.published_at}));
+        const mapped=fresh.map(p=>({id:p.id,title:p.title,slug:p.slug,subtitle:p.excerpt||p.subtitle||'',cover_image:p.image||'',post_date:p.published_at,featured:!!p.featured}));
         const w=document.querySelector('.journal-feed');
         if(w){w.innerHTML='';_renderJournalCards(mapped,w);}
         _setCachedPosts(mapped);
@@ -5915,8 +6006,8 @@ async function renderJournal(){
     if(supabasePosts&&supabasePosts.length){
       // Map Supabase posts to journal card format
       const mapped=supabasePosts.map(p=>({
-        title:p.title,slug:p.slug,subtitle:p.excerpt||p.subtitle||'',
-        cover_image:p.image||'',post_date:p.published_at
+        id:p.id,title:p.title,slug:p.slug,subtitle:p.excerpt||p.subtitle||'',
+        cover_image:p.image||'',post_date:p.published_at,featured:!!p.featured
       }));
       const wrap=_buildJournalShell(feed);
       _renderJournalCards(mapped,wrap);
