@@ -1,4 +1,4 @@
-<!-- MTP BUILD 2026-12-01bs even-grid -->
+<!-- MTP BUILD 2026-12-03bt stock-check -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -404,6 +404,56 @@ body.creator .ed-acts{display:flex;}
   .gift-grid .ed-blurb{display:block;font-size:13px;}
 }
 
+
+/* ── STOCK CHECK, hers alone ───────────────────────────────────────────
+   Searches the catalogue snapshot in row_products rather than the shops, so
+   a lookup is one query instead of 14 pages of someone else's website. */
+.stk-wrap{max-width:var(--shell);margin:0 auto;padding:0 var(--gutter) 90px;}
+.stk-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px;}
+.stk-f{display:flex;flex-direction:column;gap:6px;}
+.stk-lab{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);}
+.stk-in{font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--white);border:1px solid var(--border);padding:11px 13px;outline:none;min-width:0;}
+.stk-in:focus{border-color:var(--ink);}
+.stk-in.wide{width:300px;}
+.stk-in.narrow{width:120px;}
+.stk-go{background:var(--ink);color:#fff;border:none;cursor:pointer;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:12px 26px;}
+.stk-go:disabled{opacity:.5;cursor:default;}
+.stk-chips{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 22px;}
+.stk-chip{background:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:8px 13px;}
+.stk-chip:hover{color:var(--ink);}
+.stk-chip.on{color:var(--ink);border-color:var(--border);background:var(--white);}
+.stk-note{font-family:var(--sans);font-size:10.5px;color:var(--soft);line-height:1.7;margin:0 0 22px;}
+.stk-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);}
+.stk-r{display:grid;grid-template-columns:62px minmax(0,2fr) minmax(0,1fr) 112px minmax(0,2fr) auto;gap:16px;align-items:center;background:var(--white);padding:12px 16px;}
+.stk-th{background:var(--surf,#F6F4EF);font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);}
+.stk-ph{width:62px;height:62px;object-fit:cover;background:var(--surf);display:block;}
+.stk-name{display:block;font-family:var(--serif);font-size:16px;line-height:1.3;color:var(--ink);}
+.stk-sub{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px;}
+.stk-price{font-family:var(--sans);font-size:12px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;}
+.stk-was{display:block;font-size:10px;color:var(--soft);text-decoration:line-through;}
+.stk-off{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:2px;}
+.stk-sz{display:flex;gap:4px;flex-wrap:wrap;}
+.stk-s{font-family:var(--sans);font-size:10px;border:1px solid var(--border);padding:3px 7px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;}
+.stk-s.hit{background:var(--ink);color:#fff;border-color:var(--ink);}
+.stk-none{font-family:var(--sans);font-size:11px;color:var(--soft);}
+.stk-open{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);white-space:nowrap;}
+.stk-sec{margin-top:46px;}
+.stk-h{font-family:var(--serif);font-size:21px;font-weight:300;color:var(--ink);margin:0 0 4px;}
+.stk-saved{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:14px;}
+.stk-sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--white);padding:11px 16px;}
+.stk-sv-n{display:block;font-family:var(--sans);font-size:13px;color:var(--ink);}
+.stk-sv-q{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:3px;}
+.stk-sv-acts{display:flex;gap:6px;align-items:center;}
+.stk-sv-b{background:none;border:1px solid var(--border);cursor:pointer;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:6px 10px;}
+.stk-sv-b:hover{color:var(--ink);border-color:var(--ink);}
+@media(max-width:900px){
+  .stk-in.wide{width:100%;}
+  .stk-f{flex:1 1 140px;}
+  .stk-r{grid-template-columns:48px minmax(0,1fr);gap:12px;row-gap:8px;}
+  .stk-r.stk-th{display:none;}
+  .stk-ph{width:48px;height:48px;}
+  .stk-r > .stk-price,.stk-r > .stk-sz,.stk-r > .stk-open{grid-column:2;}
+}
 
 /* ── DASHBOARD, hers alone ─────────────────────────────────────────── */
 .st-wrap{max-width:var(--shell);margin:0 auto;padding:0 var(--gutter) 90px;}
@@ -1848,6 +1898,7 @@ body.bd-viewing .fov{z-index:700;}
     <button class="t1"    data-t1="gifts"       onclick="setT1('gifts',this)">Gift Guides</button>
     <button class="t1"    data-t1="sales"       onclick="setT1('sales',this)">On Sale Now</button>
     <button class="t1 creator-only" data-t1="stats" onclick="setT1('stats',this)">Dashboard</button>
+    <button class="t1 creator-only" data-t1="stock" onclick="setT1('stock',this)">Stock Check</button>
     <button class="t1 creator-only" data-t1="widgets" onclick="setT1('widgets',this)">My Widgets</button>
   </nav>
 </header>
@@ -2595,6 +2646,7 @@ function render(){
   const feed=document.getElementById('feed');
   feed.style.display='block';
   if(activeT1==='stats'){renderStats();return;}
+  if(activeT1==='stock'){renderStock();return;}
   if(activeT1==='widgets'){renderWidgets();return;}
   if(activeT1==='sales'){renderSales();return;}
   if(activeT1==='about'){(async()=>{if(!_about)await loadAbout();renderAbout();})();return;}
@@ -2660,7 +2712,8 @@ const TAB_META={
     md:'Designer sales worth knowing about while they are still running, with the promo codes, the end dates and the pieces I would buy.',c:'/?tab=sales'},
   about:{t:'About Juliana and Partnerships | MaisonThePosh',d:'Who is behind MaisonThePosh, what it covers, and how brands can get in touch.',c:'/?tab=about'},
   widgets:{t:'MaisonThePosh',d:'',c:'/'},
-  stats:{t:'Dashboard | MaisonThePosh',d:'',c:'/'}
+  stats:{t:'Dashboard | MaisonThePosh',d:'',c:'/'},
+  stock:{t:'Stock Check | MaisonThePosh',d:'',c:'/'}
 };
 function applyTabMeta(tab){
   const m=TAB_META[tab];
@@ -2950,7 +3003,199 @@ document.addEventListener('click',e=>{
   }catch(_){}
 },true);
 const TAB_LABEL={journal:'Posts',weekly:'The Edits',stockist:'Stockist',gifts:'Gift Guides',
-  sales:'On Sale Now',about:'About',stats:'Dashboard'};
+  sales:'On Sale Now',about:'About',stats:'Dashboard',stock:'Stock Check'};
+
+// ══ STOCK CHECK, hers alone ══
+// The catalogue snapshot is already in row_products, refreshed every 6 hours,
+// so a lookup is one query against her own database instead of 14 pages of
+// someone else's shop. Phase 1 is The Row only; the retailer adapters arrive
+// with the Worker.
+let _stkRows=null, _stkBusy=false, _stkWho='women', _stkSaved=null, _stkRan='';
+
+function stkNum(s){
+  const n=parseFloat(String(s==null?'':s).replace(/[^0-9.]/g,''));
+  return isNaN(n)?null:n;
+}
+// 38, EU 38, 38.0 and "38 / Black" all mean the same shelf
+function stkSizeEq(a,b){
+  const x=stkNum(a), y=stkNum(b);
+  if(x!==null&&y!==null)return Math.abs(x-y)<0.01;
+  return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+}
+function stkMoney(n){
+  const x=stkNum(n);
+  return x===null?'':'$'+x.toLocaleString('en-US',{maximumFractionDigits:x%1?2:0});
+}
+async function stkSearch(q,color,size){
+  const terms=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length)return [];
+  // the first word narrows it at the server, the rest filter here
+  const like='*'+terms[0].replace(/[*,()]/g,'')+'*';
+  const e=encodeURIComponent(like);
+  const rows=await sbFetch('row_products?select=store,handle,title,color,style,gender,product_type,price,compare_at,sizes,all_sizes,url,image'
+    +'&or=(title.ilike.'+e+',handle.ilike.'+e+',color.ilike.'+e+')&limit=600');
+  const rest=terms.slice(1);
+  return (rows||[]).filter(r=>{
+    const hay=((r.title||'')+' '+(r.color||'')+' '+(r.handle||'')+' '+(r.product_type||'')).toLowerCase();
+    if(!rest.every(t=>hay.indexOf(t)>-1))return false;
+    if(_stkWho!=='all'&&r.gender&&r.gender!==_stkWho)return false;
+    if(color&&String(r.color||'').toLowerCase().indexOf(color.toLowerCase())<0)return false;
+    if(size&&!(r.sizes||[]).some(s=>stkSizeEq(s,size)))return false;
+    return true;
+  }).sort((a,b)=>((b.sizes||[]).length>0)-((a.sizes||[]).length>0)||String(a.title||'').localeCompare(String(b.title||'')));
+}
+function stkFields(){
+  return {
+    q:(document.getElementById('stk-q')||{}).value||'',
+    color:((document.getElementById('stk-color')||{}).value||'').trim(),
+    size:((document.getElementById('stk-size')||{}).value||'').trim()
+  };
+}
+async function stkGo(){
+  if(_stkBusy)return;
+  const f=stkFields();
+  if(!f.q.trim()){toast('Type a piece to look for');return;}
+  _stkBusy=true;
+  const btn=document.getElementById('stk-go');
+  if(btn){btn.disabled=true;btn.textContent='Looking…';}
+  try{
+    _stkRows=await stkSearch(f.q,f.color,f.size);
+    _stkRan=[f.q.trim(),f.color,f.size].filter(Boolean).join(', ');
+  }catch(e){
+    console.error('[MTP] stock search failed:',e);
+    _stkRows=[];
+    toast('⚠ Could not reach the catalogue');
+  }
+  _stkBusy=false;
+  renderStock(true);
+}
+function stkSetWho(k){
+  if(_stkWho===k)return;
+  _stkWho=k;
+  if(_stkRows)stkGo(); else renderStock(true);
+}
+function stkRunSaved(id){
+  const s=(_stkSaved||[]).find(x=>String(x.id)===String(id));
+  if(!s)return;
+  const q=document.getElementById('stk-q'),c=document.getElementById('stk-color'),z=document.getElementById('stk-size');
+  if(q)q.value=s.q||'';
+  if(c)c.value=s.color||'';
+  if(z)z.value=s.size||'';
+  stkGo();
+  sbFetch('stock_searches?id=eq.'+encodeURIComponent(s.id),{method:'PATCH',headers:{'Prefer':'return=minimal'},
+    body:JSON.stringify({last_run_at:new Date().toISOString()})}).catch(()=>{});
+}
+async function stkSaveCurrent(){
+  const f=stkFields();
+  if(!f.q.trim()){toast('Type a piece first');return;}
+  const name=[f.q.trim(),f.color,f.size].filter(Boolean).join(' ');
+  const order=((_stkSaved||[]).reduce((a,x)=>Math.max(a,x.sort_order||0),0))+1;
+  try{
+    await sbFetch('stock_searches',{method:'POST',headers:{'Prefer':'return=minimal'},
+      body:JSON.stringify({id:uid(),name:name,q:f.q.trim(),color:f.color||null,size:f.size||null,sort_order:order})});
+    _stkSaved=null;
+    renderStock(true);
+    toast('Saved');
+  }catch(e){toast('⚠ Could not save that');}
+}
+async function stkDelSaved(id){
+  try{
+    await sbFetch('stock_searches?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{'Prefer':'return=minimal'}});
+    _stkSaved=(_stkSaved||[]).filter(x=>String(x.id)!==String(id));
+    renderStock(true);
+    toast('Removed');
+  }catch(e){toast('⚠ Could not remove that');}
+}
+async function stkMoveSaved(id,dir){
+  const list=(_stkSaved||[]).slice();
+  const i=list.findIndex(x=>String(x.id)===String(id));
+  const j=i+dir;
+  if(i<0||j<0||j>=list.length)return;
+  const t=list[i];list[i]=list[j];list[j]=t;
+  list.forEach((x,k)=>{x.sort_order=k+1;});
+  _stkSaved=list;
+  renderStock(true);
+  try{
+    for(const x of list){
+      await sbFetch('stock_searches?id=eq.'+encodeURIComponent(x.id),{method:'PATCH',headers:{'Prefer':'return=minimal'},
+        body:JSON.stringify({sort_order:x.sort_order})});
+    }
+  }catch(e){toast('⚠ Could not save that order');}
+}
+function stkRowHtml(r,wanted){
+  const onSale=stkNum(r.compare_at)!==null&&stkNum(r.compare_at)>stkNum(r.price);
+  const off=onSale?Math.round((1-stkNum(r.price)/stkNum(r.compare_at))*100):0;
+  const sizes=(r.sizes||[]);
+  const sz=sizes.length
+    ? '<span class="stk-sz">'+sizes.map(s=>'<span class="stk-s'+(wanted&&stkSizeEq(s,wanted)?' hit':'')+'">'+h(s)+'</span>').join('')+'</span>'
+    : '<span class="stk-none">Sold out</span>';
+  const sub=[r.product_type?String(r.product_type).toLowerCase():'',r.gender||''].filter(Boolean).join(' · ');
+  return '<div class="stk-r">'
+    +(r.image?'<img class="stk-ph" src="'+h(r.image)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="stk-ph"></span>')
+    +'<span><span class="stk-name">'+h(r.title||'')+'</span><span class="stk-sub">'+h(sub)+'</span></span>'
+    +'<span class="stk-price">'+h(r.color||'')+'</span>'
+    +'<span class="stk-price">'+stkMoney(r.price)
+      +(onSale?'<span class="stk-was">'+stkMoney(r.compare_at)+'</span><span class="stk-off">'+off+'% off</span>':'')+'</span>'
+    +sz
+    +'<a class="stk-open" href="'+h(r.url||'#')+'" target="_blank" rel="noopener">Open</a>'
+    +'</div>';
+}
+async function renderStock(skipLoad){
+  const feed=document.getElementById('feed');
+  const nav=document.getElementById('nav2');
+  if(nav){nav.classList.add('hide');nav.innerHTML='';}
+  if(!isCreator){
+    feed.innerHTML='<div class="stk-wrap"><div class="ed-hd"><h2>Stock Check</h2><p>This one is not public yet.</p></div></div>';
+    return;
+  }
+  const f=stkFields();
+  const who=[['women','Women'],['men','Men'],['all','Everything']]
+    .map(([k,l])=>'<button type="button" class="stk-chip'+(_stkWho===k?' on':'')+'" onclick="stkSetWho(\''+k+'\')">'+l+'</button>').join('');
+  const head='<div class="stk-r stk-th"><span></span><span>Piece</span><span>Color</span><span>Price</span><span>Sizes in stock</span><span></span></div>';
+  let results='';
+  if(_stkRows===null){
+    results='<p class="stk-note">Type a piece and press Look up. Try Theo black, Carla 80, or Dayton.</p>';
+  }else if(!_stkRows.length){
+    results='<p class="stk-note">Nothing matching '+h(_stkRan)+' in the catalogue. The snapshot only holds therow.com for now.</p>';
+  }else{
+    const n=_stkRows.length, live=_stkRows.filter(r=>(r.sizes||[]).length).length;
+    results='<p class="stk-note">'+n+' matching '+(n===1?'piece':'pieces')+', '+live+' with something in stock.</p>'
+      +'<div class="stk-list">'+head+_stkRows.map(r=>stkRowHtml(r,f.size)).join('')+'</div>';
+  }
+  let saved='<p class="stk-note">Nothing saved yet. Run a search and press Save this search.</p>';
+  if(_stkSaved&&_stkSaved.length){
+    saved='<div class="stk-saved">'+_stkSaved.map((s,i)=>'<div class="stk-sv">'
+      +'<span><span class="stk-sv-n">'+h(s.name||'')+'</span><span class="stk-sv-q">'
+        +h([s.q,s.color,s.size].filter(Boolean).join(' · '))+(s.last_run_at?' · last run '+h(new Date(s.last_run_at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):'')+'</span></span>'
+      +'<span class="stk-sv-acts">'
+        +'<button type="button" class="stk-sv-b" onclick="stkMoveSaved(\''+h(s.id)+'\',-1)"'+(i===0?' disabled':'')+'>Up</button>'
+        +'<button type="button" class="stk-sv-b" onclick="stkMoveSaved(\''+h(s.id)+'\',1)"'+(i===_stkSaved.length-1?' disabled':'')+'>Down</button>'
+        +'<button type="button" class="stk-sv-b" onclick="stkRunSaved(\''+h(s.id)+'\')">Run</button>'
+        +'<button type="button" class="stk-sv-b" onclick="stkDelSaved(\''+h(s.id)+'\')">Remove</button>'
+      +'</span></div>').join('')+'</div>';
+  }
+  feed.innerHTML='<div class="stk-wrap">'
+    +'<div class="ed-hd"><h2>Stock Check</h2><p>What is actually on the shelf right now, from the catalogue snapshot. Only you can see this page.</p></div>'
+    +'<div class="stk-bar">'
+      +'<span class="stk-f"><span class="stk-lab">Piece</span><input type="text" class="stk-in wide" id="stk-q" value="'+h(f.q)+'" placeholder="Theo black" onkeydown="if(event.key===\'Enter\')stkGo()"></span>'
+      +'<span class="stk-f"><span class="stk-lab">Color</span><input type="text" class="stk-in narrow" id="stk-color" value="'+h(f.color)+'" placeholder="black" onkeydown="if(event.key===\'Enter\')stkGo()"></span>'
+      +'<span class="stk-f"><span class="stk-lab">Size</span><input type="text" class="stk-in narrow" id="stk-size" value="'+h(f.size)+'" placeholder="38" onkeydown="if(event.key===\'Enter\')stkGo()"></span>'
+      +'<button type="button" class="stk-go" id="stk-go" onclick="stkGo()"'+(_stkBusy?' disabled':'')+'>'+(_stkBusy?'Looking…':'Look up')+'</button>'
+      +'<button type="button" class="stk-sv-b" onclick="stkSaveCurrent()" style="padding:12px 16px;">Save this search</button>'
+    +'</div>'
+    +'<div class="stk-chips">'+who+'</div>'
+    +results
+    +'<div class="stk-sec"><h3 class="stk-h">Saved searches</h3>'
+      +'<p class="stk-note" style="margin-bottom:0;">The pieces you are watching. Run puts one back in the box above.</p>'+saved+'</div>'
+    +'<p class="stk-note" style="margin-top:40px;">The Row only for now, refreshed every 6 hours. La Garconne, Savannahs and Hirshleifers arrive with the lookup service, and Mytheresa after that.</p>'
+  +'</div>';
+  if(_stkSaved===null&&!skipLoad){
+    try{
+      _stkSaved=await sbFetch('stock_searches?select=*&order=sort_order.asc')||[];
+      renderStock(true);
+    }catch(e){_stkSaved=[];}
+  }
+}
 
 // ══ DASHBOARD ══
 let _stDays=30, _stData=null, _stLoading=false, _stDay=null;
@@ -8792,7 +9037,7 @@ function restoreFromURL(){
   const lookId=params.get('look');
   const boardId=params.get('board');
   // Set active tab
-  const validTabs=['latest','boards','gifts','weekly','stockist','collections','journal','sales','about','widgets','stats'];
+  const validTabs=['latest','boards','gifts','weekly','stockist','collections','journal','sales','about','widgets','stats','stock'];
   const t=validTabs.includes(tab)?tab:'journal';
   activeT1=t;activeCat='all';
   applyTabMeta(t);
@@ -8888,7 +9133,7 @@ window.addEventListener('popstate',function(e){
     document.getElementById('feed').style.display='block';
     currentListId=null;
     _boardOpen=null;
-    const validTabs=['latest','boards','gifts','weekly','stockist','collections','journal','sales','about','widgets','stats'];
+    const validTabs=['latest','boards','gifts','weekly','stockist','collections','journal','sales','about','widgets','stats','stock'];
     activeT1=validTabs.includes(tab)?tab:'journal';
     activeCat='all';
     document.querySelectorAll('.t1').forEach(b=>b.classList.toggle('on',b.dataset.t1===activeT1));
